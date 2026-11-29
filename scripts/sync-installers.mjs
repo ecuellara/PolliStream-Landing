@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import {
   existsSync,
+  mkdirSync,
   readFileSync,
   readdirSync,
   rmSync,
@@ -110,3 +111,72 @@ for (const { slug, extensions } of platforms) {
 
 writeFileSync(generatedPath, `${JSON.stringify(result, null, 2)}\n`)
 console.log(`[installers] Wrote ${generatedPath}`)
+
+/**
+ * Feed de electron-updater para Windows.
+ *
+ * El .exe pesa >100 MB y Cloudflare Pages limita cada archivo a 25 MB, así
+ * que el binario vive en la release pública de GitHub y el landing solo
+ * publica `latest.yml`. Las URLs absolutas evitan que electron-updater
+ * resuelva el instalador contra Pages.
+ */
+function writeWindowsUpdateFeed() {
+  const feedPath = join(root, 'public', 'updates', 'windows', 'latest.yml')
+  const removeFeed = () => {
+    try {
+      rmSync(feedPath, { force: true })
+    } catch {
+      // ignore
+    }
+  }
+  const entry = result.windows
+  if (entry?.available !== true) {
+    removeFeed()
+    return
+  }
+  const sourceYml = join(installersDir, 'windows', 'latest.yml')
+  if (!existsSync(sourceYml)) {
+    console.warn('[installers] windows/latest.yml no existe: no se genera el feed de updates.')
+    removeFeed()
+    return
+  }
+  const raw = readFileSync(sourceYml, 'utf8').replace(/^\uFEFF/, '')
+  const version = /^\s*version:\s*(.+)$/m.exec(raw)?.[1]?.trim()
+  const sha512 = /^\s*sha512:\s*(.+)$/m.exec(raw)?.[1]?.trim()
+  const releaseDate = /^\s*releaseDate:\s*(.+)$/m.exec(raw)?.[1]?.trim()
+  if (!version || !sha512) {
+    console.warn('[installers] windows/latest.yml sin version/sha512: feed omitido.')
+    removeFeed()
+    return
+  }
+  if (version !== entry.version) {
+    console.error(
+      `[installers] latest.yml es ${version} pero el instalador es ${entry.version}. ` +
+        'Copia de nuevo el empaquetado o elimina el latest.yml viejo.',
+    )
+    removeFeed()
+    return
+  }
+  if (!entry.url) {
+    console.warn('[installers] windows sin URL pública: feed omitido.')
+    removeFeed()
+    return
+  }
+  const feed = [
+    `version: ${entry.version}`,
+    'files:',
+    `  - url: ${entry.url}`,
+    `    sha512: ${sha512}`,
+    `    size: ${entry.bytes}`,
+    `path: ${entry.url}`,
+    `sha512: ${sha512}`,
+    ...(releaseDate ? [`releaseDate: ${releaseDate}`] : []),
+    '',
+  ].join('\n')
+  const updateDir = join(root, 'public', 'updates', 'windows')
+  mkdirSync(updateDir, { recursive: true })
+  writeFileSync(join(updateDir, 'latest.yml'), feed)
+  console.log(`[installers] Windows update feed ${entry.version} → public/updates/windows/latest.yml`)
+}
+
+writeWindowsUpdateFeed()

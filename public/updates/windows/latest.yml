@@ -1,0 +1,8 @@
+version: 1.0.5
+files:
+  - url: https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-windows.exe
+    sha512: u8vEZRBi9R4aZVADwopMJ7Y6xVajygwc+o0q2PI2ClkruaqaD9YWFQ+aPUypTgYYkgLtQzrGX6cuilN+vIJPaQ==
+    size: 136970079
+path: https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-windows.exe
+sha512: u8vEZRBi9R4aZVADwopMJ7Y6xVajygwc+o0q2PI2ClkruaqaD9YWFQ+aPUypTgYYkgLtQzrGX6cuilN+vIJPaQ==
+releaseDate: '2026-11-29T15:22:41.608Z'

@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -33,6 +34,33 @@ const assets = platforms.flatMap((slug) => {
   expectedNames.add(entry.fileName)
   return [{ name: entry.fileName, file, sha256: entry.sha256 }]
 })
+
+function sha256File(file) {
+  return createHash('sha256').update(readFileSync(file)).digest('hex')
+}
+
+// electron-updater necesita el blockmap junto al .exe y, opcionalmente, el
+// latest.yml en la propia release (feed genérico de respaldo). El landing
+// publica su propio latest.yml con URLs absolutas a estos assets estables.
+const windowsEntry = generated.windows
+if (windowsEntry?.available && windowsEntry.sourcePath) {
+  const winExe = join(installersDir, windowsEntry.sourcePath)
+  const blockmap = `${winExe}.blockmap`
+  if (existsSync(blockmap)) {
+    const name = 'pollistream-windows.exe.blockmap'
+    expectedNames.add(name)
+    assets.push({ name, file: blockmap, sha256: sha256File(blockmap) })
+  } else {
+    console.warn(`[github] Falta el blockmap de Windows: ${blockmap}`)
+  }
+  const feed = join(root, 'public', 'updates', 'windows', 'latest.yml')
+  if (existsSync(feed)) {
+    expectedNames.add('latest.yml')
+    assets.push({ name: 'latest.yml', file: feed, sha256: sha256File(feed) })
+  } else {
+    console.warn('[github] Falta public/updates/windows/latest.yml: ejecuta npm run sync-installers.')
+  }
+}
 
 if (assets.length === 0) {
   rmSync(stagingDir, { recursive: true, force: true })
