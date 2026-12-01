@@ -51,15 +51,21 @@ export type DownloadConfig = {
 /**
  * Fill these in as each installer is published.
  *
- * LG is wired automatically by scripts/sync-installers.mjs from installers/lg/.
- * For the other platforms, paste a direct URL or a CPA locker URL. Empty values
- * are shown as "Próximamente" — never as a dead link.
+ * Deploys run on CI, where `installers/` and `installers.generated.json` are not
+ * present (both are gitignored). A platform is only published when it has an
+ * explicit URL here; otherwise it falls back to local metadata and finally to
+ * "Próximamente" — never to a dead link.
+ *
+ * Keep version/size/sha256 in sync when you upload a new asset with
+ * `npm run github:upload`. Empty values are shown as "Próximamente".
  */
 export const downloadConfig: Record<ProductSlug, DownloadConfig> = {
   lg: {
     githubUrl:
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-lg.ipk',
     version: '1.0.5',
+    size: '20.5 MB',
+    sha256: 'dbdc3388f6fc0214bde09094841f6ab92daaeb80a07dfd2e839f58aac3bd2654',
     updated: '2026-11',
     fileName: 'pollistream-lg.ipk',
     tutorialVideoUrl: 'https://www.facebook.com/61583684859011/videos/pcb.1855460372556026/1878130016941448',
@@ -68,34 +74,65 @@ export const downloadConfig: Record<ProductSlug, DownloadConfig> = {
     githubUrl:
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-samsung.wgt',
     version: '1.0.3',
+    size: '1.5 MB',
+    sha256: '68605d48f227b58f9717a2bb8c17257e838604572e72307df268fc5f4f825aca',
+    updated: '2026-11',
     fileName: 'pollistream-samsung.wgt',
   },
   'samsung-modern': {
     githubUrl:
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-samsung-modern.wgt',
     version: '1.0.3',
+    size: '3.6 MB',
+    sha256: 'd57efce9f8d53186f4083eb5ca22b8d0fcfb548de580d752a90e9891c178f0b1',
+    updated: '2026-11',
     fileName: 'pollistream-samsung-modern.wgt',
   },
   android: {
     githubUrl:
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-android.apk',
+    version: '1.3.0',
+    size: '13.3 MB',
+    sha256: 'b038bbd67a49b7dda1888c930334fd3b8891ab51f107110952d7f95aeabfb1a8',
+    updated: '2026-11',
     fileName: 'pollistream-android.apk',
   },
   'android-tv': {
     githubUrl:
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-android-tv.apk',
+    version: '1.3.0',
+    size: '13.3 MB',
+    sha256: 'b038bbd67a49b7dda1888c930334fd3b8891ab51f107110952d7f95aeabfb1a8',
+    updated: '2026-11',
     fileName: 'pollistream-android-tv.apk',
   },
   roku: {
+    githubUrl:
+      'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-roku.zip',
+    version: '1.2.0',
+    size: '345 KB',
+    sha256: 'ffed3f97c83ccc840465a8f25a34ac9d7222662926e3b9ec3ece8c1b8d81e615',
+    updated: '2026-11',
     fileName: 'pollistream-roku.zip',
   },
   macos: {
   },
   ios: {
+    githubUrl:
+      'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-ios.ipa',
+    version: '1.0.0',
+    size: '16.5 MB',
+    sha256: '563ec8ef3f8a15c5176fe2a33de6ed3d7305c8a1a3d166faeb6eca09858b2a9e',
+    updated: '2026-11',
+    fileName: 'pollistream-ios.ipa',
   },
   windows: {
     githubUrl:
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-windows.exe',
+    version: '1.0.5',
+    size: '130.6 MB',
+    sha256: '1c74c4048544feb1d1226e7a0950857ce20b742206723259eb9e8efe5c40f890',
+    updated: '2026-11',
     fileName: 'pollistream-windows.exe',
   },
 }
@@ -213,7 +250,7 @@ const base: Record<
     shortName: 'iOS / iPad',
     platform: 'Móvil y tablet',
     family: 'mobile',
-    fileType: 'App Store / IPA',
+    fileType: 'IPA · Sideload',
     icon: 'apple',
     accent: 'lime',
     order: 9,

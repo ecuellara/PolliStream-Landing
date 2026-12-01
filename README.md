@@ -67,7 +67,9 @@ npm run github:upload
 
 El comando sincroniza los archivos y los crea o actualiza como assets de la release de GitHub. Requiere `gh` instalado y autenticado con permiso de escritura en el repositorio público. Samsung Legacy y Samsung moderno usan `.wgt`, Android y Android TV `.apk`, Windows `.exe`, LG `.ipk`, Roku `.zip`, macOS `.dmg`/`.pkg` e iOS/iPad `.ipa` cuando exista una distribución válida.
 
-Los nombres públicos siguen el formato `pollistream-<plataforma>.<extensión>` (por ejemplo, `pollistream-lg.ipk` y `pollistream-samsung-modern.wgt`). `/samsung/` conserva el paquete Legacy para Tizen 3.0; la versión moderna tiene una ficha separada y seguirá como «Próximamente» hasta publicar su build. Roku, macOS e iOS/iPad también permanecen pendientes hasta contar con paquetes probados.
+Los nombres públicos siguen el formato `pollistream-<plataforma>.<extensión>` (por ejemplo, `pollistream-lg.ipk` y `pollistream-samsung-modern.wgt`). `/samsung/` conserva el paquete Legacy para Tizen 3.0; la versión moderna tiene una ficha separada.
+
+El despliegue de GitHub Actions no recibe `installers/` ni `installers.generated.json` porque están ignorados por Git. Por eso cada plataforma publicada necesita su `githubUrl` y sus metadatos (`version`, `size`, `sha256`, `updated`) en `src/data/products.ts`; sin ellos la web vuelve a mostrar «Próximamente» o tamaños vacíos. macOS seguirá pendiente hasta publicar su build.
 
 Cada descarga disponible incluye una guía con pasos e ilustraciones. Configura `tutorialVideoUrl` en `src/data/products.ts` para añadir un video de YouTube o Facebook. El campo opcional `pairingScriptUrl` permitirá enlazar el script de vinculación del televisor cuando esté publicado.
 

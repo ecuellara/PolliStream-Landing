@@ -834,14 +834,20 @@ export const pt: Content = {
       roku: {
         kicker: 'ROKU · PLAYER DE STREAMING',
         title: 'PolliStream para Roku',
-        tagline: 'Uma versão para Roku está em preparação.',
+        tagline: 'O pacote oficial já está disponível para seu Roku.',
         description:
-          'O pacote e o método de instalação para Roku ainda não foram publicados. Esta página será atualizada quando a versão estiver pronta e testada.',
+          'ZIP oficial do PolliStream 1.2.0 com a interface de sofá: ao vivo, catálogo, perfis e controle parental. A instalação é feita no Modo desenvolvedor, sem publicar o canal na loja do Roku.',
         features: [
-          { index: '01', tag: 'EM PREPARAÇÃO', title: 'Pacote Roku', body: 'O arquivo ZIP será publicado quando o build estiver pronto.' },
-          { index: '02', tag: 'GUIA', title: 'Instruções verificadas', body: 'Adicionaremos as etapas específicas para Roku junto com o pacote.' },
+          { index: '01', tag: 'PACOTE OFICIAL', title: 'Instalação por ZIP', body: 'Baixe o pollistream-roku.zip nesta página e envie ao Roku pelo navegador.' },
+          { index: '02', tag: 'MODO DESENVOLVEDOR', title: 'Sem loja nem conta nova', body: 'O canal é instalado direto no dispositivo; você não precisa de uma conta de desenvolvedor Roku.' },
+          { index: '03', tag: 'CONTROLE', title: 'Feito para o sofá', body: 'Navegação pelo controle, retomada de conteúdo e controle parental com PIN.' },
         ],
-        requirements: ['Dispositivo Roku compatível', 'A versão ainda não está disponível para instalar'],
+        requirements: [
+          'Roku compatível com canais no Modo desenvolvedor',
+          'Modo desenvolvedor ativado no dispositivo',
+          'Computador na mesma rede do Roku',
+          'Conta Xtream ativa',
+        ],
         install: [
           {
             index: '01',
@@ -851,7 +857,7 @@ export const pt: Content = {
               'Confira o modelo e a versão do Roku OS em Configurações › Sistema › Sobre.',
               'Conecte o Roku e o computador à mesma rede; evite redes de convidados.',
               'Anote o IP do Roku em Configurações › Rede › Informações da conexão.',
-              'Baixe o ZIP somente quando ele estiver publicado nesta página.',
+              'Baixe o pollistream-roku.zip nesta página antes de começar.',
             ],
           },
           {
@@ -889,7 +895,7 @@ export const pt: Content = {
           {
             index: '05',
             title: 'Conecte sua conta',
-            body: 'Quando o pacote estiver disponível, configure o Xtream com o controle.',
+            body: 'Configure o Xtream com o controle e escolha seu perfil.',
             details: [
               'Informe o servidor completo, o usuário e a senha do Xtream.',
               'Teste a conexão e aguarde o catálogo carregar.',
@@ -897,7 +903,7 @@ export const pt: Content = {
             ],
           },
         ],
-        note: 'Não baixe pacotes Roku de terceiros. A instalação será habilitada após a validação do build.',
+        note: 'Pacote de desenvolvimento não certificado pela Roku: não aparece na loja e exige o Modo desenvolvedor. Não baixe pacotes Roku de terceiros.',
       },
       macos: {
         kicker: 'MACOS · DESKTOP',
@@ -966,56 +972,74 @@ export const pt: Content = {
       ios: {
         kicker: 'IPHONE E IPAD · IOS / IPAD',
         title: 'PolliStream para iPhone e iPad',
-        tagline: 'Uma versão para dispositivos móveis Apple está em preparação.',
-        description: 'O método de distribuição para iPhone e iPad ainda não foi definido nem publicado.',
+        tagline: 'O IPA oficial já está disponível para iPhone e iPad.',
+        description:
+          'IPA oficial do PolliStream 1.0.0 para iOS e iPadOS 17 ou superior. Não é distribuído pela App Store: instale assinando com seu Apple ID por uma ferramenta de sideload como Sideloadly ou AltStore.',
         features: [
-          { index: '01', tag: 'EM PREPARAÇÃO', title: 'iOS e iPad', body: 'O app será publicado por um canal compatível quando estiver pronto.' },
+          { index: '01', tag: 'IPA OFICIAL', title: 'Assinatura com seu Apple ID', body: 'Baixe o pollistream-ios.ipa e assine no computador com uma conta Apple.' },
+          { index: '02', tag: '7 DIAS', title: 'Validade da assinatura', body: 'Com um Apple ID gratuito o app expira em 7 dias; assine novamente para continuar usando.' },
+          { index: '03', tag: 'TOQUE', title: 'Feito para o toque', body: 'Catálogo, histórico e controle parental com a mesma conta Xtream da sua TV.' },
         ],
-        requirements: ['iPhone ou iPad compatível; requisitos a confirmar', 'Versão ainda indisponível'],
+        requirements: [
+          'iPhone ou iPad com iOS/iPadOS 17 ou superior',
+          'Computador com Sideloadly, AltStore ou outra ferramenta de assinatura',
+          'Apple ID para assinar o app',
+          'Conta Xtream ativa',
+        ],
         install: [
           {
             index: '01',
-            title: 'Aguarde o canal oficial',
-            body: 'Ainda não há app nem arquivo IPA publicado para iPhone e iPad.',
+            title: 'Baixe o IPA oficial',
+            body: 'Salve o pollistream-ios.ipa nesta página.',
             details: [
+              'Toque em Baixar e aguarde o arquivo de 16.5 MB terminar.',
+              'Confira o nome e o tamanho do arquivo antes de continuar.',
               'Não instale IPAs de sites, grupos ou serviços de assinatura de terceiros.',
-              'Anunciaremos o canal válido (App Store ou TestFlight) quando estiver definido.',
-              'Enquanto isso, você pode usar o PolliStream no Android, Android TV ou Windows.',
             ],
           },
           {
             index: '02',
-            title: 'Atualize o sistema',
-            body: 'O build exigirá uma versão compatível de iOS ou iPadOS.',
+            title: 'Prepare a ferramenta de assinatura',
+            body: 'Você precisa de um computador com Sideloadly, AltStore ou outra ferramenta compatível.',
             details: [
-              'Abra Ajustes › Geral › Atualização de software.',
-              'Instale a atualização disponível e reinicie o dispositivo se necessário.',
-              'A versão mínima será publicada junto com o link oficial.',
+              'Instale a ferramenta pelo site oficial no Windows ou macOS.',
+              'Conecte o iPhone ou iPad por cabo e confie no computador quando o dispositivo pedir.',
+              'Mantenha o dispositivo desbloqueado durante todo o processo.',
             ],
           },
           {
             index: '03',
-            title: 'Instale pelo canal oficial',
-            body: 'A instalação será feita pela App Store ou pelo TestFlight.',
+            title: 'Assine e instale com seu Apple ID',
+            body: 'O app é assinado com sua própria conta Apple, não com um certificado do PolliStream.',
             details: [
-              'Abra o link oficial desta página no Safari.',
-              'No TestFlight, aceite o convite e toque em Instalar.',
-              'Na App Store, toque em Obter ou no ícone de download e confirme com Face ID ou Touch ID.',
-              'Aguarde o app aparecer na tela de início.',
+              'Arraste o pollistream-ios.ipa para a ferramenta e selecione seu dispositivo.',
+              'Informe seu Apple ID e a senha, ou uma senha de app quando solicitado.',
+              'Clique em Start e aguarde o fim da instalação.',
             ],
           },
           {
             index: '04',
-            title: 'Conecte sua conta',
-            body: 'Quando estiver disponível, configure o Xtream e escolha seu perfil.',
+            title: 'Confie no desenvolvedor',
+            body: 'O iOS bloqueia o app até você aprovar a assinatura nos Ajustes.',
+            details: [
+              'Abra Ajustes › Geral › VPN e gerenciamento de dispositivos.',
+              'Selecione seu Apple ID na lista de desenvolvedores.',
+              'Toque em Confiar em "Seu Apple ID" e confirme.',
+            ],
+          },
+          {
+            index: '05',
+            title: 'Abra o PolliStream e conecte sua conta',
+            body: 'Configure o Xtream e escolha seu perfil.',
             details: [
               'Abra o PolliStream e aceite as permissões solicitadas.',
               'Informe o servidor completo, o usuário e a senha do Xtream.',
               'Teste a conexão e configure o PIN dos pais se precisar.',
+              'Renove a assinatura antes de expirar para não perder o acesso.',
             ],
           },
         ],
-        note: 'Não instale arquivos IPA de fontes não verificadas.',
+        note: 'O IPA não é assinado nem distribuído pela App Store. Assine apenas com seu Apple ID e ferramentas confiáveis; não use serviços de assinatura de terceiros.',
       },
     },
   },
