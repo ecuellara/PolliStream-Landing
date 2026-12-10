@@ -16,6 +16,10 @@ Coloca cada instalador en la carpeta de su plataforma. El script `scripts/sync-i
 | `ios/` | `.ipa` |
 | `installer/` | `.apk` — instalador todo en uno para LG, Samsung y Android TV |
 
+`_obsolete/` guarda paquetes retirados (por ejemplo los firmados con certificado
+Partner). El script no lo recorre: solo mira las carpetas de la tabla, así que
+nunca se publica nada de ahí.
+
 El número de versión se detecta en el nombre del archivo (por ejemplo, `PolliStream-Setup-1.0.0.exe`). Si no aparece, se usa `latest`.
 
 - Los binarios están ignorados por `.gitignore`; no se suben al repositorio privado del sitio.
