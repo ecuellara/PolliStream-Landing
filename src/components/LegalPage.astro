@@ -1,6 +1,7 @@
 ---
 import Layout from './Layout.astro'
 import Icon from './Icon.astro'
+import AdSlot from './AdSlot.astro'
 import type { Locale } from '../data/content/types'
 import type { LegalDocSlug } from '../lib/i18n'
 import { alternatesForLegal, getContent, homePath, legalPath } from '../lib/i18n'
@@ -61,6 +62,10 @@ const docs: { slug: LegalDocSlug; label: string }[] = [
           </section>
         ))}
 
+        <div class="legal-ad">
+          <AdSlot locale={locale} slot="legal" />
+        </div>
+
         {doc === 'cookies' && (
           <div class="legal-consent">
             <p>{t.common.consentBody}</p>
@@ -82,6 +87,10 @@ const docs: { slug: LegalDocSlug; label: string }[] = [
 </Layout>
 
 <style>
+  .legal-ad {
+    margin-top: 32px;
+  }
+
   .legal-consent {
     display: flex;
     flex-wrap: wrap;
