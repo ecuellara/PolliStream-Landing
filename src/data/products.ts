@@ -63,10 +63,10 @@ export const downloadConfig: Record<ProductSlug, DownloadConfig> = {
   lg: {
     githubUrl:
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-lg.ipk',
-    version: '1.0.5',
-    size: '20.5 MB',
-    sha256: 'dbdc3388f6fc0214bde09094841f6ab92daaeb80a07dfd2e839f58aac3bd2654',
-    updated: '2026-11',
+    version: '1.0.6',
+    size: '1.7 MB',
+    sha256: 'a12c4f23a443f2c9da1c5948d6aa0f1fa91d8916368c514a16f7664080dfa2a3',
+    updated: '2026-12',
     fileName: 'pollistream-lg.ipk',
     tutorialVideoUrl: 'https://www.facebook.com/61583684859011/videos/pcb.1855460372556026/1878130016941448',
   },
