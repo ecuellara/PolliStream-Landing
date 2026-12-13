@@ -75,7 +75,7 @@ export const downloadConfig: Record<ProductSlug, DownloadConfig> = {
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-samsung.wgt',
     version: '1.0.6',
     size: '1.5 MB',
-    sha256: 'aaecd5bcb94c7f918596401588ed7cd04c16ba694dad4a312a98b81deffb8cf4',
+    sha256: '83a116f2ae2ac25715d5b875994c90aa60a700fbaf2bf6dbf1bc2120271b204d',
     updated: '2026-12',
     fileName: 'pollistream-samsung.wgt',
   },
