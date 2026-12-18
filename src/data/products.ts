@@ -83,9 +83,9 @@ export const downloadConfig: Record<ProductSlug, DownloadConfig> = {
   'samsung-modern': {
     githubUrl:
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-samsung-modern.wgt',
-    version: '1.0.6',
+    version: '1.0.7',
     size: '3.6 MB',
-    sha256: '74ec19a4fd4d1965ec0c7dd795473f49e09804daf40fe7c0f4d8282a0e7ee7aa',
+    sha256: '3ccdeea4a3a373783fbcfe0359558d7f4aded33e192f139e2c7fd503d72a10c6',
     updated: '2026-12',
     fileName: 'pollistream-samsung-modern.wgt',
   },
