@@ -4,6 +4,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadEnv } from './load-env.mjs'
+import { syncInstallerMetadata } from './installer-metadata.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 loadEnv(root)
@@ -31,6 +32,16 @@ const assets = platforms.flatMap((slug) => {
   if (!entry.sourcePath) throw new Error(`Missing source path for ${slug} installer.`)
   const file = join(installersDir, entry.sourcePath)
   if (!existsSync(file)) throw new Error(`Missing synchronized installer: ${file}`)
+  const sourceVersion = /(\d+\.\d+\.\d+)/.exec(entry.source ?? '')?.[1]
+  if (sourceVersion && sourceVersion !== entry.version) {
+    throw new Error(
+      `Generated ${slug} version ${entry.version} does not match source file ${entry.source}.`,
+    )
+  }
+  const actualSha256 = sha256File(file)
+  if (actualSha256 !== entry.sha256) {
+    throw new Error(`Generated checksum for ${slug} does not match ${entry.source}.`)
+  }
   expectedNames.add(entry.fileName)
   return [{ name: entry.fileName, file, sha256: entry.sha256 }]
 })
@@ -147,7 +158,19 @@ try {
       }
     }
 
-    const finalNames = listAssets().map((asset) => asset.name).sort()
+    const finalAssets = listAssets()
+    const finalByName = new Map(finalAssets.map((asset) => [asset.name, asset]))
+    for (const asset of assets) {
+      const remote = finalByName.get(asset.name)
+      if (!remote) throw new Error(`[github] Uploaded asset is missing from release: ${asset.name}`)
+      const remoteDigest = (remote.digest ?? '').replace(/^sha256:/, '')
+      if (!remoteDigest || remoteDigest !== asset.sha256) {
+        throw new Error(`[github] Uploaded asset checksum does not match: ${asset.name}`)
+      }
+    }
+
+    syncInstallerMetadata(root, generated)
+    const finalNames = finalAssets.map((asset) => asset.name).sort()
     console.log(`[github] Release ${tag} assets: ${finalNames.join(', ')}`)
   }
 } finally {

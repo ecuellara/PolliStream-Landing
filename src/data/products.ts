@@ -56,16 +56,17 @@ export type DownloadConfig = {
  * explicit URL here; otherwise it falls back to local metadata and finally to
  * "Próximamente" — never to a dead link.
  *
- * Keep version/size/sha256 in sync when you upload a new asset with
- * `npm run github:upload`. Empty values are shown as "Próximamente".
+ * `npm run github:upload` refreshes version/size/sha256/fileName/updated here
+ * after verifying the published release assets. Empty values are shown as
+ * "Próximamente".
  */
 export const downloadConfig: Record<ProductSlug, DownloadConfig> = {
   lg: {
     githubUrl:
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-lg.ipk',
-    version: '1.0.6',
-    size: '1.7 MB',
-    sha256: 'a12c4f23a443f2c9da1c5948d6aa0f1fa91d8916368c514a16f7664080dfa2a3',
+    version: '1.0.7',
+    size: '20.5 MB',
+    sha256: '07b2ea71f7c25cabc725e37e0519c6a2d53524442fb017e7e6cb16995f0b2b85',
     updated: '2026-12',
     fileName: 'pollistream-lg.ipk',
     tutorialVideoUrl: 'https://www.facebook.com/61583684859011/videos/pcb.1855460372556026/1878130016941448',
@@ -91,19 +92,19 @@ export const downloadConfig: Record<ProductSlug, DownloadConfig> = {
   android: {
     githubUrl:
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-android.apk',
-    version: '1.3.0',
-    size: '13.3 MB',
-    sha256: 'b038bbd67a49b7dda1888c930334fd3b8891ab51f107110952d7f95aeabfb1a8',
-    updated: '2026-11',
+    version: '1.3.1',
+    size: '13.4 MB',
+    sha256: '146a54ab254098568dc0b45e77222138909e0505239e5f76014e376d847b8c0e',
+    updated: '2026-12',
     fileName: 'pollistream-android.apk',
   },
   'android-tv': {
     githubUrl:
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-android-tv.apk',
-    version: '1.3.0',
-    size: '13.3 MB',
-    sha256: 'b038bbd67a49b7dda1888c930334fd3b8891ab51f107110952d7f95aeabfb1a8',
-    updated: '2026-11',
+    version: '1.3.1',
+    size: '13.4 MB',
+    sha256: '146a54ab254098568dc0b45e77222138909e0505239e5f76014e376d847b8c0e',
+    updated: '2026-12',
     fileName: 'pollistream-android-tv.apk',
   },
   roku: {
