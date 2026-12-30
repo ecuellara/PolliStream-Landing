@@ -90,39 +90,39 @@ const pairingScriptUrl = (() => {
             aria-label={formatTemplate(t.download.tutorialImage, { step: step.index })}
           >
             <svg viewBox="0 0 280 160" aria-hidden="true" focusable="false">
-              <rect x="18" y="12" width="244" height="136" rx="12" fill="#0e1511" stroke="rgba(255,255,255,.16)" />
+              <rect x="18" y="12" width="244" height="136" rx="12" fill="#111827" stroke="rgba(255,255,255,.16)" />
               <path d="M18 42h244" stroke="rgba(255,255,255,.12)" />
               <circle cx="34" cy="27" r="3" fill="#ff6b5e" />
               <circle cx="46" cy="27" r="3" fill="#fbbf24" />
-              <circle cx="58" cy="27" r="3" fill="#c6ff3d" />
+              <circle cx="58" cy="27" r="3" fill="#8298c9" />
               {step.index === '01' ? (
                 <>
-                  <path d="M140 61v38m-14-14 14 14 14-14" fill="none" stroke="#c6ff3d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M108 104h64v20h-64z" rx="5" fill="#121a15" stroke="rgba(198,255,61,.38)" />
-                  <path d="M121 114h38" stroke="#c6ff3d" stroke-width="3" stroke-linecap="round" />
+                  <path d="M140 61v38m-14-14 14 14 14-14" fill="none" stroke="#8298c9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M108 104h64v20h-64z" rx="5" fill="#141e2d" stroke="rgba(130,152,201,.38)" />
+                  <path d="M121 114h38" stroke="#8298c9" stroke-width="3" stroke-linecap="round" />
                 </>
               ) : step.index === '02' ? (
                 <>
-                  <rect x="78" y="57" width="124" height="60" rx="7" fill="#121a15" stroke="rgba(198,255,61,.38)" />
-                  <path d="m111 87 15 14 34-34" fill="none" stroke="#c6ff3d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="78" y="57" width="124" height="60" rx="7" fill="#141e2d" stroke="rgba(130,152,201,.38)" />
+                  <path d="m111 87 15 14 34-34" fill="none" stroke="#8298c9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
                   <path d="M107 126h66" stroke="rgba(255,255,255,.24)" stroke-width="4" stroke-linecap="round" />
                 </>
               ) : step.index === '03' ? (
                 <>
-                  <circle cx="104" cy="81" r="18" fill="#121a15" stroke="rgba(198,255,61,.45)" />
-                  <path d="M94 105c2-9 8-13 10-13s8 4 10 13" fill="none" stroke="#c6ff3d" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="104" cy="81" r="18" fill="#141e2d" stroke="rgba(130,152,201,.45)" />
+                  <path d="M94 105c2-9 8-13 10-13s8 4 10 13" fill="none" stroke="#8298c9" stroke-width="3" stroke-linecap="round" />
                   <path d="M143 72h52M143 88h42M143 104h48" stroke="rgba(255,255,255,.32)" stroke-width="5" stroke-linecap="round" />
                 </>
               ) : step.index === '04' ? (
                 <>
-                  <circle cx="140" cy="82" r="20" fill="none" stroke="#c6ff3d" stroke-width="4" />
-                  <circle cx="140" cy="82" r="7" fill="#c6ff3d" />
-                  <path d="M140 48v10M140 106v10M106 82h10M164 82h10M116 58l7 7M157 99l7 7M164 58l-7 7M123 99l-7 7" stroke="rgba(198,255,61,.55)" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="140" cy="82" r="20" fill="none" stroke="#8298c9" stroke-width="4" />
+                  <circle cx="140" cy="82" r="7" fill="#8298c9" />
+                  <path d="M140 48v10M140 106v10M106 82h10M164 82h10M116 58l7 7M157 99l7 7M164 58l-7 7M123 99l-7 7" stroke="rgba(130,152,201,.55)" stroke-width="3" stroke-linecap="round" />
                 </>
               ) : (
                 <>
-                  <circle cx="140" cy="82" r="26" fill="#121a15" stroke="rgba(198,255,61,.45)" />
-                  <path d="m133 68 22 14-22 14z" fill="#c6ff3d" />
+                  <circle cx="140" cy="82" r="26" fill="#141e2d" stroke="rgba(130,152,201,.45)" />
+                  <path d="m133 68 22 14-22 14z" fill="#8298c9" />
                   <path d="M92 122h96" stroke="rgba(255,255,255,.24)" stroke-width="4" stroke-linecap="round" />
                 </>
               )}
@@ -282,7 +282,7 @@ const pairingScriptUrl = (() => {
     overflow-x: auto;
     border: 1px solid var(--color-white-10);
     border-radius: var(--radius-md);
-    background: #0a0f0c;
+    background: #111827;
   }
 
   .installation-step__commands code {

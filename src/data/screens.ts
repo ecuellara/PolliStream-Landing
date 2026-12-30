@@ -1,10 +1,7 @@
 import type { ImageMetadata } from 'astro'
 import type { ProductSlug } from './products'
 
-import androidScreen from '../assets/screens/android.png'
-import androidTvScreen from '../assets/screens/androidTv.png'
 import lgScreen from '../assets/screens/lg.png'
-import samsungLegacyScreen from '../assets/screens/samsunglegacy.png'
 import windowsScreen from '../assets/screens/windows.png'
 
 /**
@@ -15,8 +12,5 @@ import windowsScreen from '../assets/screens/windows.png'
  */
 export const heroScreens: Partial<Record<ProductSlug, ImageMetadata>> = {
   lg: lgScreen,
-  samsung: samsungLegacyScreen,
-  android: androidScreen,
-  'android-tv': androidTvScreen,
   windows: windowsScreen,
 }

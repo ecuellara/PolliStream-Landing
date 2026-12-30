@@ -136,7 +136,13 @@ export type Content = {
   platforms: {
     kicker: string
     title: string
+    downloadTitle: string
     body: string
+    groups: {
+      tv: string
+      mobile: string
+      desktop: string
+    }
     cta: string
     live: string
     soon: string
@@ -166,6 +172,11 @@ export type Content = {
     kicker: string
     title: string
     body: string
+    screenshots: {
+      captureLabel: string
+      lgAlt: string
+      windowsAlt: string
+    }
     items: FeatureItem[]
   }
   signal: {
@@ -277,6 +288,7 @@ export type Content = {
     terms: string
     cookies: string
     contact: string
+    github: string
     disclaimer: string
     copyright: string
     madeFor: string

@@ -1,7 +1,6 @@
 ---
 import Layout from './Layout.astro'
 import Hero from './Hero.astro'
-import SignalBand from './SignalBand.astro'
 import PlatformGrid from './PlatformGrid.astro'
 import InstallerApp from './InstallerApp.astro'
 import WhatsAppFab from './WhatsAppFab.astro'
@@ -62,30 +61,28 @@ const jsonLd = [
   description={t.meta.description}
   alternates={alternates}
   canonicalPath={home}
-  downloadHref="#installer"
+  downloadHref="#platforms"
   jsonLd={jsonLd}
 >
   <Hero locale={locale} />
+  <PlatformGrid locale={locale} />
+  <FeatureRack locale={locale} />
+  <InstallerApp locale={locale} />
   <div class="container-page ad-wrap">
     <AdSlot locale={locale} slot="home-top" />
   </div>
-  <InstallerApp locale={locale} />
-  <SignalBand locale={locale} />
-  <PlatformGrid locale={locale} />
-  <FeatureRack locale={locale} />
   <SignalFlow locale={locale} />
   <div class="container-page ad-wrap">
     <AdSlot locale={locale} slot="home-mid" />
   </div>
   <InstallSteps locale={locale} />
-  <SupportPanels locale={locale} />
   <Faq locale={locale} />
 
   <section class="section container-page final-cta" data-reveal>
     <div class="final-cta__panel">
       <p class="eyebrow">{t.platforms.kicker}</p>
       <h2 class="section-title">
-        {t.hero.titleA} <span class="text-lime">{t.hero.titleB}</span>
+        {t.platforms.downloadTitle}
       </h2>
       <p class="section-lead">{t.platforms.body}</p>
       <div class="hero-actions">
@@ -110,6 +107,8 @@ const jsonLd = [
     </div>
   </section>
 
+  <SupportPanels locale={locale} />
+
   <WhatsAppFab locale={locale} platform={locale === 'en' ? 'your TV' : locale === 'pt' ? 'sua TV' : 'tu TV'} />
 </Layout>
 
@@ -124,7 +123,7 @@ const jsonLd = [
     border: 1px solid var(--color-line-strong);
     border-radius: var(--radius-xl);
     background:
-      radial-gradient(80% 100% at 100% 0%, rgba(198, 255, 61, 0.12), transparent 58%),
+      radial-gradient(80% 100% at 100% 0%, rgba(130, 152, 201, 0.12), transparent 58%),
       linear-gradient(160deg, rgba(255, 255, 255, 0.03), transparent 50%),
       var(--color-panel);
     overflow: hidden;

@@ -23,12 +23,14 @@ const t = getContent(locale)
       <p class="hero-lead">{t.hero.description}</p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#installer">
+        <a class="btn btn-primary" href="#platforms" aria-label={t.hero.primary}>
           <Icon name="download" size={15} />
-          {t.hero.primary}
+          <span class="hero-cta-full">{t.hero.primary}</span>
+          <span class="hero-cta-short" aria-hidden="true">{t.common.download}</span>
         </a>
-        <a class="btn btn-secondary" href="#features">
-          {t.hero.secondary}
+        <a class="btn btn-secondary" href="#platforms" aria-label={t.hero.secondary}>
+          <span class="hero-cta-full">{t.hero.secondary}</span>
+          <span class="hero-cta-short" aria-hidden="true">{t.common.viewPlatforms}</span>
           <Icon name="arrow-right" size={15} class="arrow" />
         </a>
       </div>

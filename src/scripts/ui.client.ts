@@ -38,6 +38,8 @@ function track(name: string, props: Record<string, string | number> = {}): void 
     /* Analytics must never break the page. */
   }
 
+  if (import.meta.env.DEV) return
+
   try {
     // Aggregate counters live in Cloudflare D1 via Pages Functions. The payload
     // carries no cookies or identifiers; the worker classifies the device from
@@ -113,7 +115,7 @@ function initPageView(): void {
 async function initDownloadCounters(): Promise<void> {
   const downloadNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-download-count]'))
   const shareCount = document.querySelector<HTMLElement>('[data-share-count-value]')
-  if (downloadNodes.length === 0 && !shareCount) return
+  if ((downloadNodes.length === 0 && !shareCount) || import.meta.env.DEV) return
 
   try {
     const response = await fetch('/api/stats', { headers: { accept: 'application/json' } })

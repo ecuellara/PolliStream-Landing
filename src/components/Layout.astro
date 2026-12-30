@@ -97,7 +97,7 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
       }, 4000)
     </script>
 
-    {site.cfBeaconToken && (
+    {site.cfBeaconToken && !import.meta.env.DEV && (
       <script
         is:inline
         type="module"

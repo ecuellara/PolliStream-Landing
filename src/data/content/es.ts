@@ -2,9 +2,9 @@ import type { Content } from './types'
 
 export const es: Content = {
   meta: {
-    title: 'PolliStream — Tu reproductor en LG, Samsung, Android TV y Windows',
+    title: 'PolliStream | Reproductor multimedia multiplataforma',
     description:
-      'Reproductor multimedia para Smart TV, Android y Windows. Conecta tu lista Xtream, ordena en vivo, películas y series y disfruta con audio y subtítulos. Descarga gratis.',
+      'Conoce PolliStream, un reproductor multimedia para disfrutar tu contenido compatible en televisores, móviles y computadoras.',
     ogAlt: 'PolliStream, tu lista Xtream en todas tus pantallas',
   },
   common: {
@@ -73,18 +73,17 @@ export const es: Content = {
     quality: '1080p',
   },
   hero: {
-    eyebrow: 'REPRODUCTOR MULTIMEDIA · XTREAM · MULTIPLATAFORMA',
-    titleA: 'Todo tu contenido.',
-    titleB: 'En la pantalla que elijas.',
+    eyebrow: 'REPRODUCTOR MULTIPLATAFORMA',
+    titleA: 'Una experiencia.',
+    titleB: 'Todas tus pantallas.',
     description:
-      'PolliStream conecta tu lista Xtream y ordena en vivo, películas y series en una interfaz hecha para el sofá. Sin cuenta PolliStream. Sin intermediarios.',
-    primary: 'Descargar gratis',
-    secondary: 'Ver funciones',
+      'Tus canales, películas y series en una interfaz diseñada para cada dispositivo. Usa tu lista o credenciales de un proveedor compatible y disfruta desde televisores, móviles y computadoras.',
+    primary: 'Descargar PolliStream',
+    secondary: 'Explorar plataformas',
     stats: [
-      { value: '9', label: 'plataformas' },
-      { value: '1', label: 'lista Xtream' },
-      { value: '0', label: 'registros' },
-      { value: 'A/V', label: 'audio y subtítulos' },
+      { value: 'XTREAM', label: 'Conexión del proveedor' },
+      { value: 'LOCAL', label: 'Credenciales en tu equipo' },
+      { value: 'SIN CUENTA', label: 'Sin cuenta PolliStream' },
     ],
     demoLabel: 'VISTA PREVIA DE INTERFAZ · DATOS DE EJEMPLO',
     selectLabel: 'Sintoniza tu pantalla',
@@ -99,44 +98,55 @@ export const es: Content = {
       macos: 'macOS',
       ios: 'iOS / iPad',
     },
-    microcopy: 'Gratis. Sin suscripción de PolliStream. Sin registro.',
+    microcopy: 'Descarga gratuita · Sin suscripción de PolliStream',
   },
   platforms: {
-    kicker: 'SINTONIZA TU PANTALLA',
-    title: 'Una app. Nueve plataformas.',
-    body: 'Elige tu dispositivo. Consulta su guía de instalación y descarga solo los paquetes que ya están publicados.',
+    kicker: 'PLATAFORMAS',
+    title: 'Diseñada para cada pantalla',
+    downloadTitle: 'Encuentra tu versión',
+    body: 'Elige tu dispositivo y consulta su versión, requisitos y guía de instalación.',
+    groups: {
+      tv: 'Televisores y streaming',
+      mobile: 'Móviles y tablets',
+      desktop: 'Computadoras',
+    },
     cta: 'Ver descarga',
     live: 'Disponible',
     soon: 'Próximamente',
     all: 'Ver todas las plataformas',
   },
   installer: {
-    kicker: 'INSTALADOR TODO EN UNO',
-    badge: 'Nuevo',
-    highlight: 'Sin comandos: instala desde tu móvil con el instalador todo en uno',
+    kicker: 'INSTALADOR PARA MÓVIL',
+    badge: 'Beta',
+    highlight: 'Facilita la instalación de PolliStream en televisores compatibles desde Android',
     title: 'Instala PolliStream en tu TV desde el móvil',
-    body: 'Un solo APK encuentra tu televisor y envía PolliStream a LG webOS, Samsung Tizen (3.0 – 5.0 y 5.5+) y Android TV. Sin Tizen Studio, sin cables y sin comandos.',
+    body: 'Usa el instalador desde un móvil Android para facilitar la instalación en televisores compatibles. La disponibilidad y los pasos dependen de la plataforma, el modelo y la red local.',
     platforms: ['LG webOS', 'Samsung Tizen 3.0 – 5.0', 'Samsung Tizen 5.5+', 'Android TV'],
     cta: 'Descargar instalador (APK)',
     meta: 'APK · Android 10 o superior',
     steps: [
-      { title: 'Descarga el APK', body: 'Instálalo en tu móvil Android y acepta el origen desconocido si el sistema lo pide.' },
-      { title: 'Conecta móvil y TV', body: 'Deja ambos dispositivos en la misma red Wi-Fi y abre la app.' },
-      { title: 'Elige tu pantalla', body: 'Selecciona LG, Samsung o Android TV y sigue las instrucciones en pantalla.' },
+      { title: 'Prepara el móvil', body: 'Instala el APK en Android 10 o superior y acepta el permiso de instalación si el sistema lo solicita.' },
+      { title: 'Prepara la TV y la red', body: 'Conecta móvil y televisor a la misma red local. Activa los permisos o el modo de desarrollador que solicite tu plataforma.' },
+      { title: 'Sigue la guía de tu plataforma', body: 'Elige el televisor y completa los pasos que muestre el instalador. Si no es compatible, usa la guía manual de la plataforma.' },
     ],
-    note: 'Versión beta. Si tu televisor no aparece, instala el paquete de tu plataforma desde la sección de descargas.',
+    note: 'Versión beta. No es compatible con todos los modelos. Consulta la guía de instalación de tu plataforma para ver requisitos y alternativas.',
     soon: 'Instalador en preparación.',
   },
   whatsapp: {
-    title: '¿Aún no tienes cuenta?',
-    hint: 'Te ayudamos por WhatsApp',
-    aria: 'Escribir por WhatsApp para pedir una cuenta',
-    message: 'Hola, vengo de PolliStream. Quiero una cuenta para ver la app en {platform}.',
+    title: '¿Necesitas ayuda?',
+    hint: 'Escríbenos por WhatsApp',
+    aria: 'Escribir por WhatsApp para solicitar soporte',
+    message: 'Hola, vengo de PolliStream. Necesito ayuda con la app en {platform}.',
   },
   features: {
-    kicker: 'LO QUE HACE',
-    title: 'Menos buscar. Más ver.',
-    body: 'Cada pantalla está pensada para el mando, no para un cursor. El catálogo viene de tu proveedor; la experiencia la pone PolliStream.',
+    kicker: 'CONOCE POLLISTREAM',
+    title: 'Tu contenido, bien organizado.',
+    body: 'Canales, películas y series en una interfaz pensada para el mando y fácil de usar en cada pantalla.',
+    screenshots: {
+      captureLabel: 'Captura real de la aplicación',
+      lgAlt: 'Pantalla de inicio real de PolliStream en LG webOS, con accesos a canales, películas y series.',
+      windowsAlt: 'Interfaz real de PolliStream en Windows con sus accesos de navegación.',
+    },
     items: [
       {
         index: '01',
@@ -341,6 +351,16 @@ export const es: Content = {
         answer:
           'Depende de tu proveedor. Usa PolliStream solo con servicios que tengas derecho a acceder. Tú eres responsable de la cuenta y del contenido que reproduces.',
       },
+      {
+        question: '¿Cómo actualizo la aplicación?',
+        answer:
+          'Descarga la versión publicada para tu dispositivo desde su ficha y sigue la guía de instalación correspondiente. No todas las plataformas tienen el mismo proceso.',
+      },
+      {
+        question: '¿Dónde puedo pedir ayuda?',
+        answer:
+          'Escríbenos por WhatsApp desde el botón de soporte de esta página o usa el correo de contacto del pie de página.',
+      },
     ],
   },
   footer: {
@@ -354,6 +374,7 @@ export const es: Content = {
     terms: 'Términos',
     cookies: 'Cookies',
     contact: 'Contacto',
+    github: 'GitHub · Descargas',
     disclaimer:
       'PolliStream no vende, aloja ni distribuye contenido. Es un reproductor para el proveedor que tú elijas.',
     copyright: '© {year} PolliStream. Hecho para el sofá.',

@@ -1,6 +1,9 @@
 ---
+import { getImage } from 'astro:assets'
 import type { Locale } from '../data/content/types'
 import { getContent } from '../lib/i18n'
+import lgScreen from '../assets/screens/lg.png'
+import windowsScreen from '../assets/screens/windows.png'
 
 interface Props {
   locale: Locale
@@ -8,6 +11,20 @@ interface Props {
 
 const { locale } = Astro.props
 const t = getContent(locale)
+const stories = [
+  {
+    slug: 'lg',
+    image: await getImage({ src: lgScreen, width: 1200, format: 'webp', quality: 82 }),
+    item: t.features.items[0],
+    alt: t.features.screenshots.lgAlt,
+  },
+  {
+    slug: 'windows',
+    image: await getImage({ src: windowsScreen, width: 1200, format: 'webp', quality: 82 }),
+    item: t.features.items[1],
+    alt: t.features.screenshots.windowsAlt,
+  },
+] as const
 ---
 
 <section class="section container-page" id="features">
@@ -19,8 +36,31 @@ const t = getContent(locale)
     </div>
   </header>
 
+  <div class="feature-stories">
+    {stories.map((story, index) => (
+      <article class="feature-story" data-reveal>
+        <figure class="feature-story__media" data-side={index === 1 ? 'right' : 'left'}>
+          <img
+            src={story.image.src}
+            width={story.image.attributes.width}
+            height={story.image.attributes.height}
+            alt={story.alt}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+          <figcaption>{t.features.screenshots.captureLabel} · {t.hero.deviceLabels[story.slug]}</figcaption>
+        </figure>
+        <div class="feature-story__copy">
+          <p class="eyebrow">{story.item.tag} · {t.hero.deviceLabels[story.slug]}</p>
+          <h3>{story.item.title}</h3>
+          <p>{story.item.body}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+
   <div class="feature-rack" data-reveal>
-    {t.features.items.map((item) => (
+    {t.features.items.slice(2).map((item) => (
       <article class="feature-module">
         <div class="feature-module__top">
           <span class="feature-module__index">{item.index}</span>

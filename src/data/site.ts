@@ -12,7 +12,7 @@ export const site = {
     import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? '6c34df2971364fb4b1cf90df2b1e4021',
   plausibleDomain: import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN ?? '',
   locale: 'es',
-  themeColor: '#050706',
+  themeColor: '#0B1018',
   icon: '/brand/icon-256.png',
   ogImages: {
     // `?v=` busts the cached preview in WhatsApp, Facebook and X after a redesign.

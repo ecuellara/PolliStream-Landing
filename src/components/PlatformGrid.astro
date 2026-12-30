@@ -10,6 +10,14 @@ interface Props {
 
 const { locale } = Astro.props
 const t = getContent(locale)
+const groups = [
+  { family: 'tv', label: t.platforms.groups.tv },
+  { family: 'mobile', label: t.platforms.groups.mobile },
+  { family: 'desktop', label: t.platforms.groups.desktop },
+].map((group) => ({
+  ...group,
+  products: products.filter((product) => product.family === group.family),
+}))
 ---
 
 <section class="section container-page" id="platforms">
@@ -21,57 +29,68 @@ const t = getContent(locale)
     </div>
   </header>
 
-  <div class="platform-grid">
-    {products.map((product, index) => (
-      <article class="platform-card" data-accent={product.accent} data-reveal>
-        <div class="platform-card__top">
-          <span class="platform-card__icon">
-            <Icon name={product.icon} size={24} />
-          </span>
-          <span class="platform-card__index">{String(index + 1).padStart(2, '0')} / {String(products.length).padStart(2, '0')}</span>
+  <div class="platform-groups">
+    {groups.map((group) => (
+      <section class="platform-group" aria-labelledby={`platform-${group.family}`}>
+        <div class="platform-group__head">
+          <h3 id={`platform-${group.family}`}>{group.label}</h3>
         </div>
+        <div class="platform-grid">
+          {group.products.map((product, index) => (
+            <article class="platform-card" data-accent={product.accent} data-reveal>
+              <div class="platform-card__top">
+                <span class="platform-card__icon">
+                  <Icon name={product.icon} size={24} />
+                </span>
+                <span class="platform-card__index">
+                  {String(index + 1).padStart(2, '0')} / {String(group.products.length).padStart(2, '0')}
+                </span>
+              </div>
 
-        <span class="platform-card__status" data-status={product.status}>
-          {product.status === 'live' ? t.platforms.live : t.platforms.soon}
-        </span>
+              <span class="platform-card__status" data-status={product.status}>
+                {product.status === 'live' ? t.platforms.live : t.platforms.soon}
+              </span>
 
-        <p class="platform-card__platform">{platformLabel(locale, product.slug)}</p>
-        <h3 class="platform-card__name">{product.name}</h3>
+              <p class="platform-card__platform">{platformLabel(locale, product.slug)}</p>
+              <h3 class="platform-card__name">{product.name}</h3>
 
-        <div class="platform-card__meta">
-          <span>{t.common.version} <strong>{product.version}</strong></span>
-          <span>{t.common.size} <strong>{product.size}</strong></span>
-          <span>{t.common.format} <strong>{product.fileType}</strong></span>
+              <div class="platform-card__meta">
+                <span>{t.common.version} <strong>{product.version}</strong></span>
+                <span>{t.common.size} <strong>{product.size}</strong></span>
+                <span>{t.common.format} <strong>{product.fileType}</strong></span>
+              </div>
+
+              {product.status === 'live' && (
+                <p class="platform-card__downloads" data-download-count={product.slug} hidden>
+                  <Icon name="download" size={12} />
+                  <strong data-download-count-value>0</strong>
+                  <span>{t.common.downloads}</span>
+                </p>
+              )}
+
+              <div class="platform-card__footer">
+                {product.status === 'live' ? (
+                  <a
+                    class="platform-card__cta"
+                    href={downloadPath(locale, product.slug)}
+                    data-track="download_intent"
+                    data-track-platform={product.slug}
+                    data-track-label={product.slug}
+                  >
+                    {t.platforms.cta}
+                    <Icon name="arrow-right" size={14} />
+                  </a>
+                ) : (
+                  <a class="platform-card__cta" href={productPath(locale, product.slug)}>
+                    {t.common.readMore}
+                    <Icon name="arrow-right" size={14} />
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
-
-        {product.status === 'live' && (
-          <p class="platform-card__downloads" data-download-count={product.slug} hidden>
-            <Icon name="download" size={12} />
-            <strong data-download-count-value>0</strong>
-            <span>{t.common.downloads}</span>
-          </p>
-        )}
-
-        <div class="platform-card__footer">
-          {product.status === 'live' ? (
-            <a
-              class="platform-card__cta"
-              href={downloadPath(locale, product.slug)}
-              data-track="download_intent"
-              data-track-platform={product.slug}
-              data-track-label={product.slug}
-            >
-              {t.platforms.cta}
-              <Icon name="arrow-right" size={14} />
-            </a>
-          ) : (
-            <a class="platform-card__cta" href={productPath(locale, product.slug)}>
-              {t.common.readMore}
-              <Icon name="arrow-right" size={14} />
-            </a>
-          )}
-        </div>
-      </article>
+      </section>
     ))}
   </div>
 </section>

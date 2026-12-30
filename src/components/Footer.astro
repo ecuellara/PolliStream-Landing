@@ -45,6 +45,11 @@ const copyright = t.footer.copyright.replace('{year}', String(year))
           <li><a href={`${home}#install`}>{t.nav.install}</a></li>
           <li><a href={`${home}#support`}>{t.nav.support}</a></li>
           {site.contactEmail && <li><a href={`mailto:${site.contactEmail}`}>{t.footer.contact}</a></li>}
+          <li>
+            <a href="https://github.com/ecuellara/PolliStream-Downloads" target="_blank" rel="noopener">
+              {t.footer.github}
+            </a>
+          </li>
         </ul>
       </div>
 
