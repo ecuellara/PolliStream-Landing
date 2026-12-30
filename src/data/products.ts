@@ -92,9 +92,9 @@ export const downloadConfig: Record<ProductSlug, DownloadConfig> = {
   android: {
     githubUrl:
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-android.apk',
-    version: '1.3.1',
+    version: '1.3.2',
     size: '13.4 MB',
-    sha256: '146a54ab254098568dc0b45e77222138909e0505239e5f76014e376d847b8c0e',
+    sha256: '23b0cd034073765cab9bd11946e674f2a4c45cbbad86e784e3d66f22c860a6b9',
     updated: '2026-12',
     fileName: 'pollistream-android.apk',
   },
