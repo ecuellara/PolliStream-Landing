@@ -2,8 +2,10 @@
 import { getImage } from 'astro:assets'
 import type { Locale } from '../data/content/types'
 import { getContent } from '../lib/i18n'
-import lgScreen from '../assets/screens/lg.png'
-import windowsScreen from '../assets/screens/windows.png'
+import lgCategories from '../assets/screens/lg-live-categories.webp'
+import lgChannels from '../assets/screens/lg-live-channels.webp'
+import windowsMovies from '../assets/screens/windows-movies.webp'
+import windowsSeries from '../assets/screens/windows-series.webp'
 
 interface Props {
   locale: Locale
@@ -11,18 +13,30 @@ interface Props {
 
 const { locale } = Astro.props
 const t = getContent(locale)
+const capture = t.features.screenshots
+const optimize = async (source: typeof lgCategories, alt: string, label: string) => ({
+  image: await getImage({ src: source, width: 1200, format: 'webp', quality: 82 }),
+  alt,
+  label,
+})
+const lgScreenshots = await Promise.all([
+  optimize(lgCategories, capture.lgCategoriesAlt, capture.lgCategoriesLabel),
+  optimize(lgChannels, capture.lgChannelsAlt, capture.lgChannelsLabel),
+])
+const windowsScreenshots = await Promise.all([
+  optimize(windowsMovies, capture.windowsMoviesAlt, capture.windowsMoviesLabel),
+  optimize(windowsSeries, capture.windowsSeriesAlt, capture.windowsSeriesLabel),
+])
 const stories = [
   {
     slug: 'lg',
-    image: await getImage({ src: lgScreen, width: 1200, format: 'webp', quality: 82 }),
+    screenshots: lgScreenshots,
     item: t.features.items[0],
-    alt: t.features.screenshots.lgAlt,
   },
   {
     slug: 'windows',
-    image: await getImage({ src: windowsScreen, width: 1200, format: 'webp', quality: 82 }),
+    screenshots: windowsScreenshots,
     item: t.features.items[1],
-    alt: t.features.screenshots.windowsAlt,
   },
 ] as const
 ---
@@ -37,23 +51,27 @@ const stories = [
   </header>
 
   <div class="feature-stories">
-    {stories.map((story, index) => (
+    {stories.map((story) => (
       <article class="feature-story" data-reveal>
-        <figure class="feature-story__media" data-side={index === 1 ? 'right' : 'left'}>
-          <img
-            src={story.image.src}
-            width={story.image.attributes.width}
-            height={story.image.attributes.height}
-            alt={story.alt}
-            loading={index === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-          />
-          <figcaption>{t.features.screenshots.captureLabel} · {t.hero.deviceLabels[story.slug]}</figcaption>
-        </figure>
         <div class="feature-story__copy">
           <p class="eyebrow">{story.item.tag} · {t.hero.deviceLabels[story.slug]}</p>
           <h3>{story.item.title}</h3>
           <p>{story.item.body}</p>
+        </div>
+        <div class="feature-story__gallery" role="group" aria-label={`${capture.captureLabel} · ${t.hero.deviceLabels[story.slug]}`}>
+          {story.screenshots.map((screenshot, index) => (
+            <figure class="feature-story__media">
+              <img
+                src={screenshot.image.src}
+                width={screenshot.image.attributes.width}
+                height={screenshot.image.attributes.height}
+                alt={screenshot.alt}
+                loading={story.slug === 'lg' && index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+              <figcaption>{capture.captureLabel} · {screenshot.label}</figcaption>
+            </figure>
+          ))}
         </div>
       </article>
     ))}

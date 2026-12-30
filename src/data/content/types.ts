@@ -174,8 +174,14 @@ export type Content = {
     body: string
     screenshots: {
       captureLabel: string
-      lgAlt: string
-      windowsAlt: string
+      lgCategoriesAlt: string
+      lgCategoriesLabel: string
+      lgChannelsAlt: string
+      lgChannelsLabel: string
+      windowsMoviesAlt: string
+      windowsMoviesLabel: string
+      windowsSeriesAlt: string
+      windowsSeriesLabel: string
     }
     items: FeatureItem[]
   }

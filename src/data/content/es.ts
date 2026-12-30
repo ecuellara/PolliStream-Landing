@@ -144,8 +144,14 @@ export const es: Content = {
     body: 'Canales, películas y series en una interfaz pensada para el mando y fácil de usar en cada pantalla.',
     screenshots: {
       captureLabel: 'Captura real de la aplicación',
-      lgAlt: 'Pantalla de inicio real de PolliStream en LG webOS, con accesos a canales, películas y series.',
-      windowsAlt: 'Interfaz real de PolliStream en Windows con sus accesos de navegación.',
+      lgCategoriesAlt: 'Categorías en vivo de PolliStream en un televisor LG con webOS.',
+      lgCategoriesLabel: 'Categorías en vivo',
+      lgChannelsAlt: 'Lista de canales de una categoría de PolliStream en LG webOS.',
+      lgChannelsLabel: 'Canales de una categoría',
+      windowsMoviesAlt: 'Catálogo de películas de PolliStream en Windows.',
+      windowsMoviesLabel: 'Catálogo de películas',
+      windowsSeriesAlt: 'Catálogo de series de PolliStream en Windows.',
+      windowsSeriesLabel: 'Catálogo de series',
     },
     items: [
       {

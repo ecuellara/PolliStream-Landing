@@ -144,8 +144,14 @@ export const en: Content = {
     body: 'Channels, movies and series in an interface designed for the remote and easy to use on every screen.',
     screenshots: {
       captureLabel: 'Real app screenshot',
-      lgAlt: 'Real PolliStream home screen on LG webOS, with shortcuts to live channels, movies and series.',
-      windowsAlt: 'Real PolliStream interface on Windows with its navigation shortcuts.',
+      lgCategoriesAlt: 'PolliStream live categories on an LG webOS TV.',
+      lgCategoriesLabel: 'Live categories',
+      lgChannelsAlt: 'A category channel list in PolliStream on LG webOS.',
+      lgChannelsLabel: 'Category channels',
+      windowsMoviesAlt: 'PolliStream movie catalog on Windows.',
+      windowsMoviesLabel: 'Movie catalog',
+      windowsSeriesAlt: 'PolliStream series catalog on Windows.',
+      windowsSeriesLabel: 'Series catalog',
     },
     items: [
       {

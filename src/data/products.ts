@@ -145,7 +145,7 @@ export type ProductMeta = {
   platform: string
   family: 'tv' | 'mobile' | 'desktop'
   fileType: string
-  icon: 'lg' | 'samsung' | 'android' | 'android-tv' | 'windows' | 'roku' | 'apple'
+  icon: 'tv' | 'smartphone' | 'monitor'
   accent: 'lime' | 'cyan' | 'blue' | 'violet' | 'amber'
   order: number
   featured?: boolean
@@ -171,7 +171,7 @@ const base: Record<
     platform: 'Smart TV',
     family: 'tv',
     fileType: 'IPK',
-    icon: 'lg',
+    icon: 'tv',
     accent: 'lime',
     order: 1,
     featured: true,
@@ -182,7 +182,7 @@ const base: Record<
     platform: 'Smart TV · Tizen 3.0 – 5.0',
     family: 'tv',
     fileType: 'WGT / TPK',
-    icon: 'samsung',
+    icon: 'tv',
     accent: 'blue',
     order: 2,
   },
@@ -192,7 +192,7 @@ const base: Record<
     platform: 'Smart TV · Tizen 5.5+',
     family: 'tv',
     fileType: 'WGT',
-    icon: 'samsung',
+    icon: 'tv',
     accent: 'cyan',
     order: 3,
   },
@@ -202,7 +202,7 @@ const base: Record<
     platform: 'Móvil y tablet',
     family: 'mobile',
     fileType: 'APK',
-    icon: 'android',
+    icon: 'smartphone',
     accent: 'lime',
     order: 4,
   },
@@ -212,7 +212,7 @@ const base: Record<
     platform: 'TV y Fire TV',
     family: 'tv',
     fileType: 'APK',
-    icon: 'android-tv',
+    icon: 'tv',
     accent: 'cyan',
     order: 5,
   },
@@ -222,7 +222,7 @@ const base: Record<
     platform: 'PC',
     family: 'desktop',
     fileType: 'EXE',
-    icon: 'windows',
+    icon: 'monitor',
     accent: 'violet',
     order: 6,
   },
@@ -232,7 +232,7 @@ const base: Record<
     platform: 'Streaming player',
     family: 'tv',
     fileType: 'ZIP',
-    icon: 'roku',
+    icon: 'tv',
     accent: 'amber',
     order: 7,
   },
@@ -242,7 +242,7 @@ const base: Record<
     platform: 'Escritorio',
     family: 'desktop',
     fileType: 'DMG / PKG',
-    icon: 'apple',
+    icon: 'monitor',
     accent: 'violet',
     order: 8,
   },
@@ -252,7 +252,7 @@ const base: Record<
     platform: 'Móvil y tablet',
     family: 'mobile',
     fileType: 'IPA · Sideload',
-    icon: 'apple',
+    icon: 'smartphone',
     accent: 'lime',
     order: 9,
   },
