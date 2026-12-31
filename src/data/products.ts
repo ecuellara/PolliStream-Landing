@@ -102,8 +102,8 @@ export const downloadConfig: Record<ProductSlug, DownloadConfig> = {
     githubUrl:
       'https://github.com/ecuellara/PolliStream-Downloads/releases/download/downloads/pollistream-android-tv.apk',
     version: '1.3.1',
-    size: '13.4 MB',
-    sha256: '146a54ab254098568dc0b45e77222138909e0505239e5f76014e376d847b8c0e',
+    size: '11.1 MB',
+    sha256: '200612be559d97b24f407cd29793a04f501d98574498506a3239e5fea14c649f',
     updated: '2026-12',
     fileName: 'pollistream-android-tv.apk',
   },
